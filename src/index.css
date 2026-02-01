@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+
+  /* Hide everything */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only print area */
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  /* Position table at top-left */
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* Remove buttons, pagination inside table */
+  button,
+  nav,
+  .sidebar,
+  .pagination {
+    display: none !important;
+  }
+
+  /* Table formatting */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 11px;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 6px;
+  }
+
+  th {
+    background: #f3f4f6;
+    font-weight: bold;
+  }
+
+  /* Avoid row break */
+  tr {
+    page-break-inside: avoid;
+  }
+}
